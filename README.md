@@ -1,1 +1,65 @@
 # fretboard-trainer
+
+Aplicación web para practicar guitarra: **metrónomo preciso** y **entrenador de escalas** con diapasón visual interactivo. Pensada como herramienta de práctica diaria y como base ampliable (acordes, oído, improvisación, diario de práctica).
+
+> Estado: en desarrollo. El scaffolding está listo; las funcionalidades se añaden en ramas `feat/...` (ver [hoja de ruta](#hoja-de-ruta)).
+
+## Capturas
+
+_Pendientes: se añadirán cuando el diapasón y el metrónomo estén implementados._
+
+## Funcionalidades previstas (MVP)
+
+- **Metrónomo**: 30–300 BPM, compases configurables con acento, temporización con `AudioContext.currentTime` y *lookahead* (sin `setInterval` para el timing), tap tempo y modo *speed trainer*.
+- **Diapasón**: 6 cuerdas y 22 trastes en SVG, afinaciones configurables, escala con tónica resaltada, notas o grados, filtro por posición (caja).
+- **Entrenador de escalas**: mayor, menores, pentatónicas, blues y modos griegos; modo ejercicio aleatorio a tempo; reproducción de la escala; registro de sesiones.
+
+## Stack
+
+Vite + TypeScript (sin framework), Web Audio API, Vitest, ESLint. Sin backend: la persistencia usa `localStorage`.
+
+## Cómo ejecutarlo
+
+Requisitos: [Node.js](https://nodejs.org/) 22 o superior.
+
+```bash
+npm install
+npm run dev        # servidor de desarrollo
+npm run build      # typecheck + build de producción
+npm run preview    # previsualizar el build
+npm run lint       # ESLint
+npm test           # tests con Vitest
+```
+
+## Arquitectura
+
+```
+src/
+├─ theory/    Teoría musical pura (notas, intervalos, escalas, afinaciones). Sin DOM; 100 % testeable.
+├─ audio/     Motor del metrónomo y síntesis (Web Audio).
+├─ ui/        Componentes: diapasón SVG y controles.
+└─ storage/   Persistencia en localStorage.
+```
+
+Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede importar de `audio`, `ui` ni `storage` (lo comprueba ESLint).
+
+## Hoja de ruta
+
+- [x] Scaffolding (Vite + TypeScript + Vitest + ESLint)
+- [ ] `src/theory/`: notas, escalas, afinaciones (con tests)
+- [ ] Diapasón SVG con escala
+- [ ] Metrónomo (lookahead, compás, tap tempo, speed trainer)
+- [ ] Modo ejercicio y registro de sesiones
+- [ ] CI (lint + tests) y despliegue en GitHub Pages
+- [ ] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
+- [ ] Entrenador de oído (intervalos y acordes)
+- [ ] Afinador por micrófono
+- [ ] Diario de práctica con gráficas de progreso
+
+## Contribuir
+
+Una rama por funcionalidad (`feat/...`) y commits siguiendo [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Licencia
+
+[MIT](LICENSE)
