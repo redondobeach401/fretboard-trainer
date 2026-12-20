@@ -13,6 +13,7 @@ import type { ScaleId } from './theory';
 import { renderFretboard } from './ui/fretboard';
 import type { LabelMode } from './ui/fretboard';
 import { mountMetronome } from './ui/metronome';
+import { mountExercise } from './ui/exercise';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 
@@ -38,6 +39,7 @@ if (app) {
       </form>
       <div id="fretboard"></div>
       <div id="metronome"></div>
+      <div id="exercise"></div>
     </main>
   `;
 
@@ -63,5 +65,10 @@ if (app) {
 
   form.addEventListener('change', render);
   render();
-  mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!);
+  const exercise = mountExercise(app.querySelector<HTMLDivElement>('#exercise')!, ({ root, scaleId }) => {
+    (form.elements.namedItem('root') as HTMLSelectElement).value = root;
+    (form.elements.namedItem('scale') as HTMLSelectElement).value = scaleId;
+    render();
+  });
+  mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!, exercise.hooks);
 }
