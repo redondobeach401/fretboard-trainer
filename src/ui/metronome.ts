@@ -1,8 +1,20 @@
 import { Metronome, MAX_BPM, MIN_BPM, clampBpm, tapTempo } from '../audio';
-import type { SpeedTrainer } from '../audio';
+import type { BeatEvent, SpeedTrainer } from '../audio';
+
+export interface MetronomeHooks {
+  onStart?: () => void;
+  onStop?: (bpm: number) => void;
+  onBeat?: (event: BeatEvent) => void;
+  /** Para programar audio extra en el reloj de audio (p. ej. la base). */
+  onSchedule?: (ctx: AudioContext, event: BeatEvent) => void;
+}
+
+export interface MetronomeControl {
+  setClick(enabled: boolean): void;
+}
 
 /** Monta el panel del metrónomo dentro de `root`. */
-export function mountMetronome(root: HTMLElement): void {
+export function mountMetronome(root: HTMLElement, hooks: MetronomeHooks = {}): MetronomeControl {
   root.innerHTML = `
     <section class="metronome" aria-label="Metrónomo">
       <h2>Metrónomo</h2>
@@ -52,13 +64,18 @@ export function mountMetronome(root: HTMLElement): void {
         }
       : null;
 
+  let lastBpm = 100;
   const metronome = new Metronome(
     { bpm: 100, beatsPerBar: 4, speedTrainer: null },
     (event) => {
       beatsBox.querySelectorAll('.beat').forEach((el, i) => el.classList.toggle('on', i === event.beat));
       current.value = `${event.bpm} BPM`;
+      lastBpm = event.bpm;
+      hooks.onBeat?.(event);
     },
   );
+
+  metronome.onSchedule = (ctx, event) => hooks.onSchedule?.(ctx, event);
 
   const drawBeats = (): void => {
     beatsBox.replaceChildren(
@@ -98,15 +115,23 @@ export function mountMetronome(root: HTMLElement): void {
   toggle.addEventListener('click', async () => {
     if (metronome.running) {
       metronome.stop();
+      hooks.onStop?.(lastBpm);
       beatsBox.querySelectorAll('.beat.on').forEach((el) => el.classList.remove('on'));
       current.value = '';
     } else {
       sync();
       await metronome.start();
+      lastBpm = clampBpm(Number(bpmInput.value));
+      if (metronome.running) hooks.onStart?.();
     }
     toggle.textContent = metronome.running ? 'Detener' : 'Iniciar';
     toggle.setAttribute('aria-pressed', String(metronome.running));
   });
 
   drawBeats();
+  return {
+    setClick: (enabled) => {
+      metronome.clickEnabled = enabled;
+    },
+  };
 }
