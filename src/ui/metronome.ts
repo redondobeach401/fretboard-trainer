@@ -1,8 +1,14 @@
 import { Metronome, MAX_BPM, MIN_BPM, clampBpm, tapTempo } from '../audio';
-import type { SpeedTrainer } from '../audio';
+import type { BeatEvent, SpeedTrainer } from '../audio';
+
+export interface MetronomeHooks {
+  onStart?: () => void;
+  onStop?: (bpm: number) => void;
+  onBeat?: (event: BeatEvent) => void;
+}
 
 /** Monta el panel del metrónomo dentro de `root`. */
-export function mountMetronome(root: HTMLElement): void {
+export function mountMetronome(root: HTMLElement, hooks: MetronomeHooks = {}): void {
   root.innerHTML = `
     <section class="metronome" aria-label="Metrónomo">
       <h2>Metrónomo</h2>
@@ -52,11 +58,14 @@ export function mountMetronome(root: HTMLElement): void {
         }
       : null;
 
+  let lastBpm = 100;
   const metronome = new Metronome(
     { bpm: 100, beatsPerBar: 4, speedTrainer: null },
     (event) => {
       beatsBox.querySelectorAll('.beat').forEach((el, i) => el.classList.toggle('on', i === event.beat));
       current.value = `${event.bpm} BPM`;
+      lastBpm = event.bpm;
+      hooks.onBeat?.(event);
     },
   );
 
@@ -98,11 +107,14 @@ export function mountMetronome(root: HTMLElement): void {
   toggle.addEventListener('click', async () => {
     if (metronome.running) {
       metronome.stop();
+      hooks.onStop?.(lastBpm);
       beatsBox.querySelectorAll('.beat.on').forEach((el) => el.classList.remove('on'));
       current.value = '';
     } else {
       sync();
       await metronome.start();
+      lastBpm = clampBpm(Number(bpmInput.value));
+      if (metronome.running) hooks.onStart?.();
     }
     toggle.textContent = metronome.running ? 'Detener' : 'Iniciar';
     toggle.setAttribute('aria-pressed', String(metronome.running));
