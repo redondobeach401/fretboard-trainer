@@ -31,6 +31,11 @@ npm run lint       # ESLint
 npm test           # tests con Vitest
 ```
 
+## CI y despliegue
+
+- `.github/workflows/ci.yml`: typecheck, lint, tests y build en cada PR y en `main`.
+- `.github/workflows/deploy.yml`: publica `dist/` en GitHub Pages al hacer push a `main`. Requiere activar **Settings → Pages → Source: GitHub Actions** en el repositorio.
+
 ## Arquitectura
 
 ```
@@ -50,7 +55,7 @@ Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede impor
 - [x] Diapasón SVG con escala
 - [x] Metrónomo (lookahead, compás, tap tempo, speed trainer)
 - [x] Modo ejercicio y registro de sesiones
-- [ ] CI (lint + tests) y despliegue en GitHub Pages
+- [x] CI (lint + tests) y despliegue en GitHub Pages
 - [x] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
 - [x] Entrenador de oído (intervalos y acordes)
 - [x] Afinador por micrófono
