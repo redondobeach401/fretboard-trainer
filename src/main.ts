@@ -12,6 +12,7 @@ import {
 import type { ScaleId } from './theory';
 import { renderFretboard } from './ui/fretboard';
 import type { LabelMode } from './ui/fretboard';
+import { mountMetronome } from './ui/metronome';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 
@@ -36,6 +37,7 @@ if (app) {
         </label>
       </form>
       <div id="fretboard"></div>
+      <div id="metronome"></div>
     </main>
   `;
 
@@ -61,4 +63,5 @@ if (app) {
 
   form.addEventListener('change', render);
   render();
+  mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!);
 }
