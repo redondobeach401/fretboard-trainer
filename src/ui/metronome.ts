@@ -5,10 +5,16 @@ export interface MetronomeHooks {
   onStart?: () => void;
   onStop?: (bpm: number) => void;
   onBeat?: (event: BeatEvent) => void;
+  /** Para programar audio extra en el reloj de audio (p. ej. la base). */
+  onSchedule?: (ctx: AudioContext, event: BeatEvent) => void;
+}
+
+export interface MetronomeControl {
+  setClick(enabled: boolean): void;
 }
 
 /** Monta el panel del metrónomo dentro de `root`. */
-export function mountMetronome(root: HTMLElement, hooks: MetronomeHooks = {}): void {
+export function mountMetronome(root: HTMLElement, hooks: MetronomeHooks = {}): MetronomeControl {
   root.innerHTML = `
     <section class="metronome" aria-label="Metrónomo">
       <h2>Metrónomo</h2>
@@ -69,6 +75,8 @@ export function mountMetronome(root: HTMLElement, hooks: MetronomeHooks = {}): v
     },
   );
 
+  metronome.onSchedule = (ctx, event) => hooks.onSchedule?.(ctx, event);
+
   const drawBeats = (): void => {
     beatsBox.replaceChildren(
       ...Array.from({ length: beatsPerBar() }, (_, i) => {
@@ -121,4 +129,9 @@ export function mountMetronome(root: HTMLElement, hooks: MetronomeHooks = {}): v
   });
 
   drawBeats();
+  return {
+    setClick: (enabled) => {
+      metronome.clickEnabled = enabled;
+    },
+  };
 }

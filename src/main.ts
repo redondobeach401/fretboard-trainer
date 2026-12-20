@@ -14,6 +14,8 @@ import { renderFretboard } from './ui/fretboard';
 import type { LabelMode } from './ui/fretboard';
 import { mountMetronome } from './ui/metronome';
 import { mountExercise } from './ui/exercise';
+import { mountBacking } from './ui/backing';
+import type { MetronomeControl, MetronomeHooks } from './ui/metronome';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 
@@ -39,6 +41,7 @@ if (app) {
       </form>
       <div id="fretboard"></div>
       <div id="metronome"></div>
+      <div id="backing"></div>
       <div id="exercise"></div>
     </main>
   `;
@@ -65,10 +68,34 @@ if (app) {
 
   form.addEventListener('change', render);
   render();
-  const exercise = mountExercise(app.querySelector<HTMLDivElement>('#exercise')!, ({ root, scaleId }) => {
+  const showScale = (root: string, scaleId: string): void => {
     (form.elements.namedItem('root') as HTMLSelectElement).value = root;
     (form.elements.namedItem('scale') as HTMLSelectElement).value = scaleId;
     render();
+  };
+
+  let metronome: MetronomeControl | null = null;
+  const backing = mountBacking(
+    app.querySelector<HTMLDivElement>('#backing')!,
+    ({ root, scaleId }) => showScale(root, scaleId),
+    (enabled) => metronome?.setClick(enabled),
+  );
+  // Con la base activa, ella controla el diapasón; el modo ejercicio espera.
+  const exercise = mountExercise(app.querySelector<HTMLDivElement>('#exercise')!, ({ root, scaleId }) => {
+    if (!backing.isEnabled()) showScale(root, scaleId);
   });
-  mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!, exercise.hooks);
+
+  const hooks: MetronomeHooks = {
+    onStart: () => exercise.hooks.onStart?.(),
+    onBeat: (e) => {
+      backing.hooks.onBeat?.(e);
+      exercise.hooks.onBeat?.(e);
+    },
+    onSchedule: (ctx, e) => backing.hooks.onSchedule?.(ctx, e),
+    onStop: (bpm) => {
+      backing.hooks.onStop?.(bpm);
+      exercise.hooks.onStop?.(bpm);
+    },
+  };
+  metronome = mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!, hooks);
 }

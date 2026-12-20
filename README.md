@@ -51,7 +51,7 @@ Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede impor
 - [x] Metrónomo (lookahead, compás, tap tempo, speed trainer)
 - [x] Modo ejercicio y registro de sesiones
 - [ ] CI (lint + tests) y despliegue en GitHub Pages
-- [ ] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
+- [x] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
 - [ ] Entrenador de oído (intervalos y acordes)
 - [ ] Afinador por micrófono
 - [ ] Diario de práctica con gráficas de progreso

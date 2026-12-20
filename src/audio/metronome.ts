@@ -13,6 +13,10 @@ export class Metronome {
   private scheduler: BeatScheduler;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private readonly onBeat: (event: BeatEvent) => void;
+  /** Se llama al planificar cada pulso, con el contexto de audio, para programar otros sonidos. */
+  onSchedule: ((ctx: AudioContext, event: BeatEvent) => void) | null = null;
+  /** Si es false, el pulso se planifica pero no suena el clic. */
+  clickEnabled = true;
 
   constructor(config: SchedulerConfig, onBeat: (event: BeatEvent) => void = () => {}) {
     this.scheduler = new BeatScheduler(config);
@@ -44,7 +48,8 @@ export class Metronome {
     const ctx = this.ctx;
     if (!ctx) return;
     for (const event of this.scheduler.advance(ctx.currentTime)) {
-      this.click(ctx, event);
+      if (this.clickEnabled) this.click(ctx, event);
+      this.onSchedule?.(ctx, event);
       this.notify(ctx, event);
     }
     this.timer = setTimeout(this.pump, PUMP_MS);
