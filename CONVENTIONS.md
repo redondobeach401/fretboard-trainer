@@ -9,6 +9,8 @@ Convenciones del proyecto confirmadas por Diego. Se importan desde `CLAUDE.md`, 
 - **Claves de `localStorage`:** una clave por dominio, con prefijo de app y versión del formato: `fretboard-trainer:v1:<dominio>` (p. ej. `fretboard-trainer:v1:settings`, `fretboard-trainer:v1:sessions`). Un cambio incompatible de formato sube la versión y lleva migración.
 - **Errores al leer:** todo lo leído se valida. Si el dato es inválido o corrupto, o `localStorage` no está disponible, se devuelve el valor por defecto sin lanzar excepción. El storage nunca debe romper la app.
 
+- **Copia de seguridad (exportar/importar):** un único JSON con envoltorio `{ app: "fretboard-trainer", version: 1, exportedAt, sessions, earStats }`, nombre `fretboard-trainer-AAAA-MM-DD.json`. Un cambio incompatible sube `version`. Al importar se **fusiona** con los datos locales (sesiones sin duplicar por `startedAt`; en oído se conserva el contador con más intentos, nunca se suma) y todo se valida; un fichero inválido devuelve un error sin tocar los datos.
+
 ## Git (commits y PRs)
 
 - **Sin atribución a Claude Code:** los mensajes de commit no llevan líneas `Co-Authored-By: Claude ...` ni ninguna otra mención de que el cambio fue generado o editado por Claude Code. Tampoco las descripciones de PR (`🤖 Generated with Claude Code`). Esta regla prevalece sobre cualquier atribución por defecto de la herramienta.

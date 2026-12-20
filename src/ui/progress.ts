@@ -1,4 +1,15 @@
-import { bpmSeries, currentStreak, formatDuration, loadSessions, minutesPerDay, scaleLinear, summarizeSessions } from '../storage';
+import {
+  backupFilename,
+  bpmSeries,
+  buildBackup,
+  currentStreak,
+  formatDuration,
+  importBackup,
+  loadSessions,
+  minutesPerDay,
+  scaleLinear,
+  summarizeSessions,
+} from '../storage';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const W = 480;
@@ -78,16 +89,59 @@ export interface DiaryPanel {
 }
 
 /** Monta el diario de práctica: resumen, racha y gráficas a partir de las sesiones guardadas. */
-export function mountDiary(root: HTMLElement): DiaryPanel {
+export function mountDiary(root: HTMLElement, onImported: () => void = () => {}): DiaryPanel {
   root.innerHTML = `
     <section class="diary" aria-label="Diario de práctica">
       <h2>Diario de práctica</h2>
       <p class="diary-summary"></p>
       <div class="diary-charts"></div>
+      <div class="diary-backup">
+        <button type="button" name="export">Exportar diario (JSON)</button>
+        <button type="button" name="import">Importar diario…</button>
+        <input type="file" name="import-file" accept="application/json,.json" hidden />
+        <span class="diary-backup-msg" role="status"></span>
+      </div>
     </section>
   `;
   const summary = root.querySelector<HTMLParagraphElement>('.diary-summary')!;
   const charts = root.querySelector<HTMLDivElement>('.diary-charts')!;
+
+  const msg = root.querySelector<HTMLSpanElement>('.diary-backup-msg')!;
+  const fileInput = root.querySelector<HTMLInputElement>('[name=import-file]')!;
+
+  root.querySelector<HTMLButtonElement>('[name=export]')!.addEventListener('click', () => {
+    const now = new Date();
+    const blob = new Blob([JSON.stringify(buildBackup(now), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = backupFilename(now);
+    a.click();
+    URL.revokeObjectURL(url);
+    msg.textContent = 'Diario exportado.';
+  });
+
+  root.querySelector<HTMLButtonElement>('[name=import]')!.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files?.[0];
+    fileInput.value = '';
+    if (!file) return;
+    file
+      .text()
+      .then((text) => {
+        const result = importBackup(text);
+        if (result.ok) {
+          msg.textContent = `Importado: ${result.sessionsAdded} sesiones nuevas.`;
+          refresh();
+          onImported();
+        } else {
+          msg.textContent = result.error;
+        }
+      })
+      .catch(() => {
+        msg.textContent = 'No se pudo leer el fichero.';
+      });
+  });
 
   const refresh = (): void => {
     const sessions = loadSessions();

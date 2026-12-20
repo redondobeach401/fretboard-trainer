@@ -261,6 +261,8 @@ main {
 }
 
 .diary h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+.diary-backup { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1rem; }
+.diary-backup-msg { font-size: 0.875rem; color: #8a8f98; }
 .diary-charts { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 .diary-charts figure { margin: 0; flex: 1 1 22rem; max-width: 30rem; }
 .diary-charts figcaption { font-size: 0.875rem; font-weight: 600; }

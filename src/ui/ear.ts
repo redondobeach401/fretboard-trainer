@@ -12,7 +12,12 @@ import {
 import type { EarKind, EarQuestion, IntervalDirection } from '../theory';
 
 /** Monta el entrenador de oído (intervalos y acordes) dentro de `root`. */
-export function mountEar(root: HTMLElement): void {
+export interface EarPanel {
+  /** Relee las estadísticas del storage (p. ej. tras importar una copia). */
+  refresh(): void;
+}
+
+export function mountEar(root: HTMLElement): EarPanel {
   root.innerHTML = `
     <section class="ear" aria-label="Entrenador de oído">
       <h2>Entrenador de oído</h2>
@@ -137,4 +142,10 @@ export function mountEar(root: HTMLElement): void {
   });
 
   renderAnswers();
+  return {
+    refresh: () => {
+      stats = loadEarStats();
+      renderStats();
+    },
+  };
 }

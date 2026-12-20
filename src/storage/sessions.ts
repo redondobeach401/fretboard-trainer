@@ -34,12 +34,16 @@ function isSession(value: unknown): value is Session {
   return ok(v.startedAt) && ok(v.durationSec) && ok(v.exercises) && ok(v.bpm);
 }
 
+/** Filtra un valor desconocido dejando solo las sesiones válidas. */
+export function sanitizeSessions(value: unknown): Session[] {
+  return Array.isArray(value) ? value.filter(isSession) : [];
+}
+
 export function loadSessions(store: KeyValueStore | null = defaultStore()): Session[] {
   try {
     const raw = store?.getItem(SESSIONS_KEY);
     if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(isSession) : [];
+    return sanitizeSessions(JSON.parse(raw));
   } catch {
     return [];
   }
@@ -51,6 +55,17 @@ export function saveSession(session: Session, store: KeyValueStore | null = defa
   try {
     const sessions = [...loadSessions(store), session].slice(-MAX_SESSIONS);
     store.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Sustituye todas las sesiones guardadas (conserva las últimas `MAX_SESSIONS`). */
+export function saveSessions(sessions: readonly Session[], store: KeyValueStore | null = defaultStore()): boolean {
+  if (!store) return false;
+  try {
+    store.setItem(SESSIONS_KEY, JSON.stringify(sanitizeSessions(sessions).slice(-MAX_SESSIONS)));
     return true;
   } catch {
     return false;

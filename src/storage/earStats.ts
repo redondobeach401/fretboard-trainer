@@ -24,17 +24,21 @@ function isTally(value: unknown): value is { correct: number; total: number } {
   );
 }
 
+/** Filtra un valor desconocido dejando solo los contadores válidos. */
+export function sanitizeEarStats(parsed: unknown): EarStats {
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
+  const result: Record<string, { correct: number; total: number }> = {};
+  for (const [key, value] of Object.entries(parsed)) {
+    if (isTally(value)) result[key] = { correct: value.correct, total: value.total };
+  }
+  return result;
+}
+
 export function loadEarStats(store: KeyValueStore | null = defaultStore()): EarStats {
   try {
     const raw = store?.getItem(EAR_STATS_KEY);
     if (!raw) return {};
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
-    const result: Record<string, { correct: number; total: number }> = {};
-    for (const [key, value] of Object.entries(parsed)) {
-      if (isTally(value)) result[key] = { correct: value.correct, total: value.total };
-    }
-    return result;
+    return sanitizeEarStats(JSON.parse(raw));
   } catch {
     return {};
   }
