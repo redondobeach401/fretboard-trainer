@@ -15,6 +15,7 @@ import type { LabelMode } from './ui/fretboard';
 import { mountMetronome } from './ui/metronome';
 import { mountExercise } from './ui/exercise';
 import { mountBacking } from './ui/backing';
+import { mountEar } from './ui/ear';
 import type { MetronomeControl, MetronomeHooks } from './ui/metronome';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -43,6 +44,7 @@ if (app) {
       <div id="metronome"></div>
       <div id="backing"></div>
       <div id="exercise"></div>
+      <div id="ear"></div>
     </main>
   `;
 
@@ -97,5 +99,6 @@ if (app) {
       exercise.hooks.onStop?.(bpm);
     },
   };
+  mountEar(app.querySelector<HTMLDivElement>('#ear')!);
   metronome = mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!, hooks);
 }
