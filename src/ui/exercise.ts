@@ -14,7 +14,11 @@ export interface ExercisePanel {
  * Modo ejercicio: mientras suena el metrónomo, cambia la tónica y la escala
  * aleatoriamente cada N compases y registra la sesión al detenerlo.
  */
-export function mountExercise(root: HTMLElement, show: (exercise: Exercise) => void): ExercisePanel {
+export function mountExercise(
+  root: HTMLElement,
+  show: (exercise: Exercise) => void,
+  onHistoryChange: () => void = () => {},
+): ExercisePanel {
   root.innerHTML = `
     <section class="exercise" aria-label="Modo ejercicio">
       <h2>Modo ejercicio</h2>
@@ -79,6 +83,7 @@ export function mountExercise(root: HTMLElement, show: (exercise: Exercise) => v
   $<HTMLButtonElement>('[name=clear]').addEventListener('click', () => {
     clearSessions();
     renderHistory();
+    onHistoryChange();
   });
 
   renderHistory();
@@ -104,6 +109,7 @@ export function mountExercise(root: HTMLElement, show: (exercise: Exercise) => v
         const durationSec = Math.round((Date.now() - startedAt) / 1000);
         if (durationSec >= MIN_SESSION_SEC) saveSession({ startedAt, durationSec, exercises: count, bpm });
         renderHistory();
+        onHistoryChange();
       },
     },
   };
