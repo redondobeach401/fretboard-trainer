@@ -17,6 +17,7 @@ import { mountExercise } from './ui/exercise';
 import { mountBacking } from './ui/backing';
 import { mountEar } from './ui/ear';
 import { mountTuner } from './ui/tuner';
+import { mountDiary } from './ui/progress';
 import type { MetronomeControl, MetronomeHooks } from './ui/metronome';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -47,6 +48,7 @@ if (app) {
       <div id="exercise"></div>
       <div id="ear"></div>
       <div id="tuner"></div>
+      <div id="diary"></div>
     </main>
   `;
 
@@ -85,9 +87,14 @@ if (app) {
     (enabled) => metronome?.setClick(enabled),
   );
   // Con la base activa, ella controla el diapasón; el modo ejercicio espera.
-  const exercise = mountExercise(app.querySelector<HTMLDivElement>('#exercise')!, ({ root, scaleId }) => {
-    if (!backing.isEnabled()) showScale(root, scaleId);
-  });
+  const diary = mountDiary(app.querySelector<HTMLDivElement>('#diary')!);
+  const exercise = mountExercise(
+    app.querySelector<HTMLDivElement>('#exercise')!,
+    ({ root, scaleId }) => {
+      if (!backing.isEnabled()) showScale(root, scaleId);
+    },
+    () => diary.refresh(),
+  );
 
   const hooks: MetronomeHooks = {
     onStart: () => exercise.hooks.onStart?.(),
