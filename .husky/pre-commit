@@ -1,1 +1,1 @@
-npm run typecheck && npm run lint && npm test
+node scripts/check-secrets.mjs && npm run typecheck && npm run lint && npm test

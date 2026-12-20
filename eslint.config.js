@@ -11,6 +11,10 @@ export default tseslint.config(
     languageOptions: { globals: globals.browser },
   },
   {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: globals.node },
+  },
+  {
     // Theory must stay pure: no DOM, no audio, no storage.
     files: ['src/theory/**/*.ts'],
     languageOptions: { globals: { ...globals.es2021 } },

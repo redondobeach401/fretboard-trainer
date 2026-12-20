@@ -12,3 +12,7 @@ Convenciones del proyecto confirmadas por Diego. Se importan desde `CLAUDE.md`, 
 ## Git (commits y PRs)
 
 - **Sin atribución a Claude Code:** los mensajes de commit no llevan líneas `Co-Authored-By: Claude ...` ni ninguna otra mención de que el cambio fue generado o editado por Claude Code. Tampoco las descripciones de PR (`🤖 Generated with Claude Code`). Esta regla prevalece sobre cualquier atribución por defecto de la herramienta.
+
+## Seguridad y datos personales
+
+- **Nada sensible en el repo:** ni contraseñas, tokens, claves, ficheros `.env`/`.pem`/`settings.local.json`, ni rutas o emails personales. El hook de pre-commit (`scripts/check-secrets.mjs`) revisa lo preparado para el commit y lo aborta si encuentra algo. Un falso positivo se marca con `secret-scan:allow` en esa línea.
