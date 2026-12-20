@@ -12,6 +12,13 @@ import {
 import type { ScaleId } from './theory';
 import { renderFretboard } from './ui/fretboard';
 import type { LabelMode } from './ui/fretboard';
+import { mountMetronome } from './ui/metronome';
+import { mountExercise } from './ui/exercise';
+import { mountBacking } from './ui/backing';
+import { mountEar } from './ui/ear';
+import { mountTuner } from './ui/tuner';
+import { mountDiary } from './ui/progress';
+import type { MetronomeControl, MetronomeHooks } from './ui/metronome';
 
 const app = document.querySelector<HTMLDivElement>('#app');
 
@@ -36,6 +43,12 @@ if (app) {
         </label>
       </form>
       <div id="fretboard"></div>
+      <div id="metronome"></div>
+      <div id="backing"></div>
+      <div id="exercise"></div>
+      <div id="ear"></div>
+      <div id="tuner"></div>
+      <div id="diary"></div>
     </main>
   `;
 
@@ -61,4 +74,41 @@ if (app) {
 
   form.addEventListener('change', render);
   render();
+  const showScale = (root: string, scaleId: string): void => {
+    (form.elements.namedItem('root') as HTMLSelectElement).value = root;
+    (form.elements.namedItem('scale') as HTMLSelectElement).value = scaleId;
+    render();
+  };
+
+  let metronome: MetronomeControl | null = null;
+  const backing = mountBacking(
+    app.querySelector<HTMLDivElement>('#backing')!,
+    ({ root, scaleId }) => showScale(root, scaleId),
+    (enabled) => metronome?.setClick(enabled),
+  );
+  // Con la base activa, ella controla el diapasón; el modo ejercicio espera.
+  const diary = mountDiary(app.querySelector<HTMLDivElement>('#diary')!);
+  const exercise = mountExercise(
+    app.querySelector<HTMLDivElement>('#exercise')!,
+    ({ root, scaleId }) => {
+      if (!backing.isEnabled()) showScale(root, scaleId);
+    },
+    () => diary.refresh(),
+  );
+
+  const hooks: MetronomeHooks = {
+    onStart: () => exercise.hooks.onStart?.(),
+    onBeat: (e) => {
+      backing.hooks.onBeat?.(e);
+      exercise.hooks.onBeat?.(e);
+    },
+    onSchedule: (ctx, e) => backing.hooks.onSchedule?.(ctx, e),
+    onStop: (bpm) => {
+      backing.hooks.onStop?.(bpm);
+      exercise.hooks.onStop?.(bpm);
+    },
+  };
+  mountEar(app.querySelector<HTMLDivElement>('#ear')!);
+  mountTuner(app.querySelector<HTMLDivElement>('#tuner')!);
+  metronome = mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!, hooks);
 }

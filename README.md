@@ -52,14 +52,14 @@ Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede impor
 
 - [x] Scaffolding (Vite + TypeScript + Vitest + ESLint)
 - [x] `src/theory/`: notas, intervalos, escalas, afinaciones y mapeo del diapasón (con tests)
-- [ ] Diapasón SVG con escala
-- [ ] Metrónomo (lookahead, compás, tap tempo, speed trainer)
-- [ ] Modo ejercicio y registro de sesiones
+- [x] Diapasón SVG con escala
+- [x] Metrónomo (lookahead, compás, tap tempo, speed trainer)
+- [x] Modo ejercicio y registro de sesiones
 - [x] CI (lint + tests) y despliegue en GitHub Pages
-- [ ] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
-- [ ] Entrenador de oído (intervalos y acordes)
-- [ ] Afinador por micrófono
-- [ ] Diario de práctica con gráficas de progreso
+- [x] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
+- [x] Entrenador de oído (intervalos y acordes)
+- [x] Afinador por micrófono
+- [x] Diario de práctica con gráficas de progreso
 
 ## Contribuir
 
