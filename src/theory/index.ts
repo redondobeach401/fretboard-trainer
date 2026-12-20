@@ -3,3 +3,4 @@ export * from './intervals';
 export * from './scales';
 export * from './tunings';
 export * from './fretboard';
+export * from './exercise';
