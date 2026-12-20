@@ -169,3 +169,35 @@ main {
 .backing-controls label.inline { flex-direction: row; align-items: center; }
 .backing-chord { font-size: 1.5rem; font-weight: 600; min-height: 2rem; margin: 0.75rem 0 0; }
 .backing-suggest { font-size: 0.875rem; margin: 0; }
+
+.ear {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #8a8f9855;
+}
+
+.ear h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+.ear h3 { margin: 1rem 0 0.25rem; font-size: 1rem; }
+
+.ear-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.ear-controls label { display: flex; flex-direction: column; gap: 0.25rem; }
+.ear-controls label[hidden] { display: none; }
+
+.ear-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.ear-answers button.correct { background: #2e9e5b; color: #fff; }
+.ear-answers button.wrong { background: #d64545; color: #fff; }
+.ear-feedback { min-height: 1.5rem; font-weight: 600; }
+.ear-stats { font-size: 0.875rem; padding-left: 1.25rem; }
