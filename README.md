@@ -46,7 +46,7 @@ Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede impor
 ## Hoja de ruta
 
 - [x] Scaffolding (Vite + TypeScript + Vitest + ESLint)
-- [ ] `src/theory/`: notas, escalas, afinaciones (con tests)
+- [x] `src/theory/`: notas, intervalos, escalas, afinaciones y mapeo del diapasón (con tests)
 - [ ] Diapasón SVG con escala
 - [ ] Metrónomo (lookahead, compás, tap tempo, speed trainer)
 - [ ] Modo ejercicio y registro de sesiones

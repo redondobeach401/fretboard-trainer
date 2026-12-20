@@ -1,0 +1,10 @@
+# CONVENTIONS.md
+
+Convenciones del proyecto confirmadas por Diego. Se importan desde `CLAUDE.md`, así que se leen siempre.
+
+**Proceso:** cuando una tarea requiera una decisión de convención que no esté aquí (nombres, formato, estructura, manejo de errores...), se pregunta a Diego y, una vez confirmada, se añade a este fichero. No se asumen convenciones por cuenta propia.
+
+## Storage (`src/storage/`)
+
+- **Claves de `localStorage`:** una clave por dominio, con prefijo de app y versión del formato: `fretboard-trainer:v1:<dominio>` (p. ej. `fretboard-trainer:v1:settings`, `fretboard-trainer:v1:sessions`). Un cambio incompatible de formato sube la versión y lleva migración.
+- **Errores al leer:** todo lo leído se valida. Si el dato es inválido o corrupto, o `localStorage` no está disponible, se devuelve el valor por defecto sin lanzar excepción. El storage nunca debe romper la app.
