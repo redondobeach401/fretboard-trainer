@@ -16,7 +16,7 @@ _Pendientes: se añadirán cuando el diapasón y el metrónomo estén implementa
 
 ## Stack
 
-Vite + TypeScript (sin framework), Web Audio API, Vitest, ESLint. Sin backend: la persistencia usa `localStorage`.
+Vite + TypeScript (sin framework), Web Audio API, Vitest, ESLint. Sin backend: la persistencia usa `localStorage`. El diario se puede exportar e importar en JSON (ver [copia de seguridad](#copia-de-seguridad-del-diario)).
 
 ## Cómo ejecutarlo
 
@@ -60,6 +60,26 @@ Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede impor
 - [x] Entrenador de oído (intervalos y acordes)
 - [x] Afinador por micrófono
 - [x] Diario de práctica con gráficas de progreso
+
+## Copia de seguridad del diario
+
+Los datos viven solo en el `localStorage` de cada navegador (no se comparten entre personas ni entre dispositivos). Desde el **Diario de práctica**:
+
+- **Exportar diario (JSON)** descarga `fretboard-trainer-AAAA-MM-DD.json` con las sesiones y las estadísticas de oído.
+- **Importar diario…** fusiona un fichero exportado con los datos locales: las sesiones no se duplican (se comparan por fecha de inicio, máximo 500) y, en oído, se conserva el contador con más intentos. Importar dos veces el mismo fichero no cambia nada.
+
+## Posibles mejoras
+
+### Backend con Supabase (Postgres)
+
+Hoy no hay cuentas ni sincronización. Un backend con [Supabase](https://supabase.com/) permitiría un diario por usuario accesible desde cualquier dispositivo. Es un cambio de alcance: habría que actualizar la regla «sin backend» de `CLAUDE.md`.
+
+- **Autenticación:** Supabase Auth (email o Google).
+- **Datos:** tablas `sessions` (`user_id`, `started_at`, `duration_sec`, `exercises`, `bpm`; clave única `(user_id, started_at)`) y `ear_stats` (`user_id`, `key`, `correct`, `total`). Row Level Security con `user_id = auth.uid()` para que cada persona solo vea lo suyo.
+- **Capa de storage:** hoy es síncrona y está aislada en `src/storage/`; pasaría a `async` y habría que adaptar `ui/progress.ts` y `ui/ear.ts`.
+- **Offline primero:** seguir escribiendo en `localStorage` y sincronizar con el servidor cuando haya sesión y conexión.
+- **Migración:** al primer login, subir los datos locales reutilizando la fusión de `src/storage/backup.ts` (mismas reglas que la importación JSON).
+- **Privacidad:** al guardar datos personales de terceros hará falta aviso de privacidad (RGPD).
 
 ## Contribuir
 

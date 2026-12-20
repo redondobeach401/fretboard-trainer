@@ -16,6 +16,7 @@ import { mountMetronome } from './ui/metronome';
 import { mountExercise } from './ui/exercise';
 import { mountBacking } from './ui/backing';
 import { mountEar } from './ui/ear';
+import type { EarPanel } from './ui/ear';
 import { mountTuner } from './ui/tuner';
 import { mountDiary } from './ui/progress';
 import type { MetronomeControl, MetronomeHooks } from './ui/metronome';
@@ -87,7 +88,8 @@ if (app) {
     (enabled) => metronome?.setClick(enabled),
   );
   // Con la base activa, ella controla el diapasón; el modo ejercicio espera.
-  const diary = mountDiary(app.querySelector<HTMLDivElement>('#diary')!);
+  let ear: EarPanel | null = null;
+  const diary = mountDiary(app.querySelector<HTMLDivElement>('#diary')!, () => ear?.refresh());
   const exercise = mountExercise(
     app.querySelector<HTMLDivElement>('#exercise')!,
     ({ root, scaleId }) => {
@@ -108,7 +110,7 @@ if (app) {
       exercise.hooks.onStop?.(bpm);
     },
   };
-  mountEar(app.querySelector<HTMLDivElement>('#ear')!);
+  ear = mountEar(app.querySelector<HTMLDivElement>('#ear')!);
   mountTuner(app.querySelector<HTMLDivElement>('#tuner')!);
   metronome = mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!, hooks);
 }
