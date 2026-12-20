@@ -29,6 +29,8 @@ Husky ejecuta `.husky/pre-commit` en cada commit: `typecheck` → `lint` → `te
 
 ## Convenciones
 
+Las convenciones detalladas viven en @CONVENTIONS.md. Si una tarea necesita una convención que no esté ahí, pregunta a Diego y añádela allí una vez confirmada.
+
 - Temporización del metrónomo con `AudioContext.currentTime` + lookahead; nunca `setInterval` para el timing.
 - Toda lógica nueva en `theory/` lleva tests.
 - Ramas `feat/...` por funcionalidad; commits estilo Conventional Commits (`feat(theory): ...`, `chore: ...`).
