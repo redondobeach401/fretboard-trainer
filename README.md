@@ -53,7 +53,7 @@ Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede impor
 - [ ] CI (lint + tests) y despliegue en GitHub Pages
 - [x] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
 - [x] Entrenador de oído (intervalos y acordes)
-- [ ] Afinador por micrófono
+- [x] Afinador por micrófono
 - [ ] Diario de práctica con gráficas de progreso
 
 ## Contribuir

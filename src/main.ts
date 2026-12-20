@@ -16,6 +16,7 @@ import { mountMetronome } from './ui/metronome';
 import { mountExercise } from './ui/exercise';
 import { mountBacking } from './ui/backing';
 import { mountEar } from './ui/ear';
+import { mountTuner } from './ui/tuner';
 import type { MetronomeControl, MetronomeHooks } from './ui/metronome';
 
 const app = document.querySelector<HTMLDivElement>('#app');
@@ -45,6 +46,7 @@ if (app) {
       <div id="backing"></div>
       <div id="exercise"></div>
       <div id="ear"></div>
+      <div id="tuner"></div>
     </main>
   `;
 
@@ -100,5 +102,6 @@ if (app) {
     },
   };
   mountEar(app.querySelector<HTMLDivElement>('#ear')!);
+  mountTuner(app.querySelector<HTMLDivElement>('#tuner')!);
   metronome = mountMetronome(app.querySelector<HTMLDivElement>('#metronome')!, hooks);
 }
