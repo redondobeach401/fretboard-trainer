@@ -148,3 +148,24 @@ main {
 
 .exercise-current { font-size: 1.5rem; font-weight: 600; min-height: 2rem; }
 .exercise-history { font-size: 0.875rem; padding-left: 1.25rem; }
+
+.backing {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #8a8f9855;
+}
+
+.backing h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+
+.backing-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+.backing-controls label { display: flex; flex-direction: column; gap: 0.25rem; }
+.backing-controls label.inline { flex-direction: row; align-items: center; }
+.backing-chord { font-size: 1.5rem; font-weight: 600; min-height: 2rem; margin: 0.75rem 0 0; }
+.backing-suggest { font-size: 0.875rem; margin: 0; }
