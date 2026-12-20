@@ -253,3 +253,21 @@ main {
   border-radius: 2px;
   transition: left 0.08s linear;
 }
+
+.diary {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #8a8f9855;
+}
+
+.diary h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+.diary-charts { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.diary-charts figure { margin: 0; flex: 1 1 22rem; max-width: 30rem; }
+.diary-charts figcaption { font-size: 0.875rem; font-weight: 600; }
+
+.chart { width: 100%; height: auto; }
+.chart-axis { stroke: #8a8f98; stroke-width: 1; }
+.chart-label { fill: #8a8f98; font-size: 10px; }
+.chart-bar { fill: #2f6fed; }
+.chart-line { fill: none; stroke: #2f6fed; stroke-width: 2; }
+.chart-dot { fill: #e0572f; }

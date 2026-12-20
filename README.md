@@ -54,7 +54,7 @@ Teoría, audio y UI se mantienen siempre separados: `src/theory/` no puede impor
 - [x] Generador de bases para improvisar (ii-V-I, blues de 12 compases) con escala sugerida por acorde
 - [x] Entrenador de oído (intervalos y acordes)
 - [x] Afinador por micrófono
-- [ ] Diario de práctica con gráficas de progreso
+- [x] Diario de práctica con gráficas de progreso
 
 ## Contribuir
 
